@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Post Planner — monthly content calendar</title>
+<meta name="description" content="Plan Instagram, TikTok, LinkedIn and other posts on a month calendar. Caption length checks, hashtag count, CSV and calendar (ICS) export. Offline and private.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Social Post Planner</h1><p>A month of posts on one calendar, saved on your device</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <button id="prev" type="button" aria-label="Previous month">‹</button>
+    <h2 id="title" style="margin:0 .5rem"></h2>
+    <button id="next" type="button" aria-label="Next month">›</button>
+    <label class="field">Week starts<select id="weekStart"><option value="0">Sunday</option><option value="1">Monday</option><option value="6">Saturday</option></select></label>
+  </div>
+  <div class="cal" id="cal"></div>
+  <p class="note" id="stats"></p>
+</section>
+<section class="card" id="editor">
+  <h2 id="edTitle">New post</h2>
+  <div class="row">
+    <label class="field">Date<input id="date" type="date"></label>
+    <label class="field">Time<input id="time" type="time" value="19:00"></label>
+    <label class="field">Platform<select id="platform"></select></label>
+    <label class="field">Status<select id="status"><option>Idea</option><option>Draft</option><option>Scheduled</option><option>Posted</option></select></label>
+  </div>
+  <label class="field">Title<input id="ptitle" placeholder="Short name for the calendar"></label>
+  <label class="field">Caption<textarea id="caption" placeholder="Write the caption, with hashtags"></textarea></label>
+  <p class="counter" id="counter"></p>
+  <div class="row"><button class="primary" id="save" type="button">Save post</button><button id="del" type="button" hidden>Delete</button><button id="new" type="button">New</button></div>
+</section>
+<section class="card">
+  <h2>This month</h2>
+  <ul class="list" id="list"></ul>
+  <div class="row"><button id="csv" type="button">Download CSV</button><button id="ics" type="button">Download calendar (.ics)</button><label class="field">Import CSV<input id="imp" type="file" accept=".csv,text/csv"></label></div>
+  <p class="note">CSV columns: date, time, platform, status, title, caption. The .ics file opens in Google Calendar, Outlook or Apple Calendar as reminders.</p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/social-post-planner">Source on GitHub</a> · MIT</footer>
+<script src="csv.js"></script><script src="planner.js"></script><script src="app.js"></script>
+</body></html>

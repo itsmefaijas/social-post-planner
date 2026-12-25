@@ -1,0 +1,1 @@
+{ "name": "social-post-planner", "version": "1.0.0", "private": true, "description": "Offline month calendar for planning social media posts with CSV and ICS export", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
