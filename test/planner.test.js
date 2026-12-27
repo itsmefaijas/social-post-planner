@@ -32,3 +32,27 @@ test('sort and stats', () => {
   assert.equal(s[0].date, '2027-01-01');
   assert.deepEqual(P.stats([{ platform: 'Instagram', status: 'Draft' }, { platform: 'Instagram' }]).byStatus, { Draft: 1, Idea: 1 });
 });
+
+test('repeat and cross-post copies', () => {
+  const post = { id: 'x', date: '2027-01-29', time: '19:00', platform: 'Instagram', status: 'Posted', title: 'Tip', caption: 'c' };
+  const r = P.repeat(post, 7, 2);
+  assert.deepEqual(r.map(x => x.date), ['2027-02-05', '2027-02-12']);
+  assert.ok(r.every(x => !x.id && x.status === 'Idea'));
+  const c = P.crossPost(post, ['Instagram', 'TikTok', 'Nope', 'Threads']);
+  assert.deepEqual(c.map(x => x.platform), ['TikTok', 'Threads']);
+});
+
+test('hashtags are added once', () => {
+  assert.equal(P.addTags('Hello #Oman', 'oman, #muscat food'), 'Hello #Oman\n\n#muscat #food');
+  assert.equal(P.addTags('', '#a'), '#a');
+  assert.equal(P.addTags('x #a', 'A'), 'x #a');
+});
+
+test('filters and weekly counts', () => {
+  const posts = [{ date: '2027-01-03', platform: 'Instagram', status: 'Idea' }, { date: '2027-01-04', platform: 'TikTok', status: 'Posted' }, { date: '2027-01-20', platform: 'Instagram', status: 'Posted' }];
+  assert.equal(P.filterPosts(posts, { platform: 'Instagram' }).length, 2);
+  assert.equal(P.filterPosts(posts, { platform: 'Instagram', status: 'Posted' }).length, 1);
+  const w = P.weekly(posts, 2027, 1, 0);
+  assert.equal(w.length, 6); // Jan 31 starts a sixth row
+  assert.equal(w[1].count, 2);
+});

@@ -22,8 +22,14 @@
     <button id="next" type="button" aria-label="Next month">›</button>
     <label class="field">Week starts<select id="weekStart"><option value="0">Sunday</option><option value="1">Monday</option><option value="6">Saturday</option></select></label>
   </div>
+  <div class="row">
+    <label class="field">Show platform<select id="fPlatform"><option value="">All</option></select></label>
+    <label class="field">Show status<select id="fStatus"><option value="">All</option><option>Idea</option><option>Draft</option><option>Scheduled</option><option>Posted</option></select></label>
+    <label class="field">Goal: posts a week<input id="goal" type="number" min="0" step="1" value="4"></label>
+  </div>
   <div class="cal" id="cal"></div>
   <p class="note" id="stats"></p>
+  <div class="weeks" id="weeks"></div>
 </section>
 <section class="card" id="editor">
   <h2 id="edTitle">New post</h2>
@@ -36,7 +42,21 @@
   <label class="field">Title<input id="ptitle" placeholder="Short name for the calendar"></label>
   <label class="field">Caption<textarea id="caption" placeholder="Write the caption, with hashtags"></textarea></label>
   <p class="counter" id="counter"></p>
-  <div class="row"><button class="primary" id="save" type="button">Save post</button><button id="del" type="button" hidden>Delete</button><button id="new" type="button">New</button></div>
+  <div class="row">
+    <label class="field">Hashtag set<select id="tagSet"><option value="">Choose a saved set</option></select></label>
+    <button type="button" id="addTags">Add these tags</button>
+    <label class="field">Or type tags<input id="tagText" placeholder="#sohar #food"></label>
+    <button type="button" id="saveTags">Save as a set</button>
+  </div>
+  <details class="more"><summary>Repeat or post on more platforms</summary>
+    <div class="row">
+      <label class="field">Repeat every (days)<input id="repEvery" type="number" min="1" value="7"></label>
+      <label class="field">How many more times<input id="repTimes" type="number" min="0" max="52" value="0"></label>
+    </div>
+    <p class="note">Also post on:</p><div class="checks" id="cross"></div>
+  </details>
+  <div class="row"><button class="primary" id="save" type="button">Save post</button><button id="del" type="button" hidden>Delete</button><button id="new" type="button">New</button><button id="copyCap" type="button">Copy caption</button></div>
+  <p class="note" id="edMsg" role="status"></p>
 </section>
 <section class="card">
   <h2>This month</h2>

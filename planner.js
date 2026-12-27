@@ -59,5 +59,51 @@
     posts.forEach(function (p) { byPlatform[p.platform] = (byPlatform[p.platform] || 0) + 1; byStatus[p.status || 'Idea'] = (byStatus[p.status || 'Idea'] || 0) + 1; });
     return { total: posts.length, byPlatform: byPlatform, byStatus: byStatus };
   }
-  return { LIMITS: LIMITS, monthGrid: monthGrid, length: length, checkCaption: checkCaption, sortPosts: sortPosts, toICS: toICS, fold: fold, stats: stats };
+
+  function addDays(isoDate, n) {
+    var p = isoDate.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+    return iso(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  }
+  /** Copies of a post every `everyDays` days, `times` more times (ids left for the caller). */
+  function repeat(post, everyDays, times) {
+    var out = [];
+    for (var i = 1; i <= Math.min(Number(times) || 0, 52); i++) {
+      var c = {}; for (var k in post) if (k !== 'id') c[k] = post[k];
+      c.date = addDays(post.date, i * (Number(everyDays) || 7)); c.status = post.status === 'Posted' ? 'Idea' : post.status;
+      out.push(c);
+    }
+    return out;
+  }
+  /** Same post for other platforms on the same day. */
+  function crossPost(post, platforms) {
+    return (platforms || []).filter(function (pl) { return pl !== post.platform && LIMITS[pl]; }).map(function (pl) {
+      var c = {}; for (var k in post) if (k !== 'id') c[k] = post[k]; c.platform = pl; return c;
+    });
+  }
+  /** Add hashtags to a caption without repeating ones it already has. */
+  function addTags(caption, tags) {
+    var have = {}, text = String(caption || '');
+    (text.match(/#[\p{L}\p{N}_]+/gu) || []).forEach(function (t) { have[t.toLowerCase()] = 1; });
+    var add = String(tags || '').split(/[\s,]+/).filter(Boolean).map(function (t) { return t[0] === '#' ? t : '#' + t; })
+      .filter(function (t) { var k = t.toLowerCase(); if (have[k]) return false; have[k] = 1; return true; });
+    if (!add.length) return text;
+    return text.replace(/\s+$/, '') + (text.trim() ? '\n\n' : '') + add.join(' ');
+  }
+  function filterPosts(posts, f) {
+    f = f || {};
+    return posts.filter(function (p) { return (!f.platform || p.platform === f.platform) && (!f.status || p.status === f.status); });
+  }
+  /** Posts per week of a month view grid, for a weekly goal. */
+  function weekly(posts, y, m, weekStart) {
+    var g = monthGrid(y, m, weekStart), out = [];
+    for (var w = 0; w < 6; w++) {
+      var days = g.slice(w * 7, w * 7 + 7);
+      if (!days.some(function (d) { return d.inMonth; })) continue;
+      var from = days[0].date, to = days[6].date;
+      out.push({ from: from, to: to, count: posts.filter(function (p) { return p.date >= from && p.date <= to; }).length });
+    }
+    return out;
+  }
+
+  return { addDays: addDays, repeat: repeat, crossPost: crossPost, addTags: addTags, filterPosts: filterPosts, weekly: weekly, LIMITS: LIMITS, monthGrid: monthGrid, length: length, checkCaption: checkCaption, sortPosts: sortPosts, toICS: toICS, fold: fold, stats: stats };
 });

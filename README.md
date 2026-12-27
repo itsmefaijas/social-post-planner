@@ -11,6 +11,10 @@ A month-view content calendar for small businesses and creators. Plan posts for 
 - Live caption counter per platform limit, emoji counted as one character, hashtag count with Instagram's 30-tag limit
 - Download the month as CSV, or as an `.ics` file that adds each post as a reminder in Google Calendar, Outlook or Apple Calendar
 - Import posts from CSV (`date, time, platform, status, title, caption`)
+- **Hashtag sets**: save groups of hashtags and add them to a caption with no repeats
+- **Repeat a post** every few days and **post on more platforms** in one save
+- **Filter** the calendar by platform or status, and set a **weekly goal** to see which weeks are short
+- Copy caption button
 - Works offline; data saved in `localStorage`
 
 ## Run locally

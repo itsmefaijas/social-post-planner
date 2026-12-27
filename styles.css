@@ -104,3 +104,10 @@ footer a{color:var(--blue);font-weight:600}
 textarea{width:100%;min-height:7rem}
 ul.list{padding-left:1rem}
 @media (max-width:600px){.day{min-height:3.5rem}.chip{font-size:.7rem}}
+
+/* v3 features */
+.weeks{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.weeks span{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.85rem}
+.weeks span.met{border-color:var(--ok);color:var(--ok);font-weight:650}
+.checks{display:flex;flex-wrap:wrap;gap:.4rem}.checks label{display:flex;gap:.3rem;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem}.checks input{width:auto}
+.more{margin:.6rem 0;border:1px dashed var(--line);border-radius:var(--r-sm);padding:.4rem 1rem}.more summary{cursor:pointer;font-weight:650}
