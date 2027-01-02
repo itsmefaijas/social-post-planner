@@ -27,4 +27,4 @@ Platform caption limits change from time to time; they are listed in `planner.js
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
